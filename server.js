@@ -464,6 +464,11 @@ if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Finance Tracker server listening on http://localhost:${PORT}`);
   });
+} else if (process.env.VERCEL) {
+  const dbPath = process.env.DB_PATH || '/tmp/finance.db';
+  const app = createApp(dbPath);
+  app.createApp = createApp;
+  module.exports = app;
+} else {
+  module.exports = { createApp };
 }
-
-module.exports = { createApp };
